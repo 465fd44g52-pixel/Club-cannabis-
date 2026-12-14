@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Nueva variedad</h2>
+<form method="POST">
+    <label>Nombre de la variedad:</label>
+    <input type="text" name="nombre" required>
+    <label>Stock inicial (gramos):</label>
+    <input type="number" name="stock" step="0.1" value="0">
+    <button type="submit" class="btn btn-success">Crear</button>
+    <a href="{{ url_for('stock') }}" class="btn">Cancelar</a>
+</form>
+{% endblock %}

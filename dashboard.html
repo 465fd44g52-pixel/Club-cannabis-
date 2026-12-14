@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Panel de control</h2>
+<div style="display: flex; gap: 2rem; margin-top: 2rem;">
+    <div style="background:#ecf0f1; padding:1.5rem; border-radius:8px; flex:1; text-align:center;">
+        <h3>{{ total_miembros }}</h3>
+        <p>Miembros totales</p>
+    </div>
+    <div style="background:#d5f5e3; padding:1.5rem; border-radius:8px; flex:1; text-align:center;">
+        <h3>{{ activos }}</h3>
+        <p>Miembros activos</p>
+    </div>
+    <div style="background:#d6eaf8; padding:1.5rem; border-radius:8px; flex:1; text-align:center;">
+        <h3>{{ variedades }}</h3>
+        <p>Variedades en stock</p>
+    </div>
+</div>
+{% endblock %}

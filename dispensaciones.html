@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dispensaciones</h2>
+
+<h3>Nueva dispensación</h3>
+<form method="POST" action="{{ url_for('nueva_dispensacion') }}">
+    <label>Miembro:</label>
+    <select name="miembro_id" required>
+        <option value="">-- Seleccionar --</option>
+        {% for m in miembros %}
+        <option value="{{ m.id }}">{{ m.nombre }}</option>
+        {% endfor %}
+    </select>
+    
+    <label>Variedad:</label>
+    <select name="variedad_id" required>
+        <option value="">-- Seleccionar --</option>
+        {% for v in variedades %}
+        <option value="{{ v.id }}">{{ v.nombre }} ({{ "%.1f"|format(v.stock) }} g)</option>
+        {% endfor %}
+    </select>
+    
+    <label>Cantidad (gramos):</label>
+    <input type="number" name="cantidad" step="0.1" min="0.1" required>
+    
+    <button type="submit" class="btn btn-success">Registrar dispensación</button>
+</form>
+
+<h3 style="margin-top:2rem;">Historial</h3>
+<table>
+    <tr>
+        <th>Fecha</th>
+        <th>Miembro</th>
+        <th>Variedad</th>
+        <th>Cantidad (g)</th>
+    </tr>
+    {% for d in dispensaciones %}
+    <tr>
+        <td>{{ d.fecha }}</td>
+        <td>{{ d.miembro }}</td>
+        <td>{{ d.variedad }}</td>
+        <td>{{ "%.1f"|format(d.cantidad) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No hay dispensaciones registradas</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

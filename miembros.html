@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Gestión de Miembros</h2>
+<a href="{{ url_for('nuevo_miembro') }}" class="btn btn-success">+ Nuevo miembro</a>
+<table>
+    <tr>
+        <th>Nombre</th>
+        <th>Edad</th>
+        <th>Fecha alta</th>
+        <th>Cotización</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+    </tr>
+    {% for m in miembros %}
+    <tr>
+        <td>{{ m.nombre }}</td>
+        <td>{{ m.edad or '-' }}</td>
+        <td>{{ m.fecha_alta or '-' }}</td>
+        <td>{{ 'Pagada' if m.cotizacion_pagada else 'Pendiente' }}</td>
+        <td>{{ m.estado }}</td>
+        <td><a href="{{ url_for('editar_miembro', id=m.id) }}">Editar</a></td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

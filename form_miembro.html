@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Editar miembro' if miembro else 'Nuevo miembro' }}</h2>
+<form method="POST">
+    <label>Nombre:</label>
+    <input type="text" name="nombre" value="{{ miembro.nombre if miembro else '' }}" required>
+    
+    <label>Edad:</label>
+    <input type="number" name="edad" value="{{ miembro.edad if miembro else '' }}" min="18">
+    
+    <label>Fecha de alta:</label>
+    <input type="date" name="fecha_alta" value="{{ miembro.fecha_alta if miembro else '' }}">
+    
+    <label>
+        <input type="checkbox" name="cotizacion_pagada" {{ 'checked' if miembro and miembro.cotizacion_pagada else '' }}>
+        Cotización pagada
+    </label>
+    
+    <label>Estado:</label>
+    <select name="estado">
+        <option value="activo" {{ 'selected' if not miembro or miembro.estado=='activo' else '' }}>Activo</option>
+        <option value="suspendido" {{ 'selected' if miembro and miembro.estado=='suspendido' else '' }}>Suspendido</option>
+    </select>
+    
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="{{ url_for('miembros') }}" class="btn">Cancelar</a>
+</form>
+{% endblock %}

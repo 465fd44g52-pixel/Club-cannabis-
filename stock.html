@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Gestión de Stock</h2>
+<a href="{{ url_for('nueva_variedad') }}" class="btn btn-success">+ Nueva variedad</a>
+<table>
+    <tr>
+        <th>Variedad</th>
+        <th>Stock actual (g)</th>
+        <th>Movimiento</th>
+    </tr>
+    {% for v in variedades %}
+    <tr>
+        <td>{{ v.nombre }}</td>
+        <td>{{ "%.1f"|format(v.stock) }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('movimiento_stock') }}" style="display:flex; gap:0.5rem; align-items:center;">
+                <input type="hidden" name="variedad_id" value="{{ v.id }}">
+                <input type="number" name="cantidad" step="0.1" min="0.1" placeholder="Cantidad" required style="width:100px;">
+                <select name="tipo">
+                    <option value="entrada">Entrada</option>
+                    <option value="salida">Salida</option>
+                </select>
+                <input type="text" name="nota" placeholder="Nota (opcional)" style="width:150px;">
+                <button type="submit" class="btn">Registrar</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
